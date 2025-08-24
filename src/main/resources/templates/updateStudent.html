@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Data</title>
+
+    <link th:href="@{/import/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+    <link th:href="@{/import/sweetalert/sweetalert2.min.css}" rel="stylesheet">
+    <link th:href="@{/import/bootstrap-icons/bootstrap-icons.css}" rel="stylesheet">
+    <link th:href="@{/import/flatpickr/flatpickr.min.css}" rel="stylesheet">
+    
+    <script th:src="@{/import/bootstrap/js/bootstrap.min.js}"></script>
+    <script th:src="@{/import/sweetalert/sweetalert2.min.js}"></script>
+    <script th:src="@{/import/flatpickr/flatpickr.min.js}"></script>
+
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-4">
+        <div class="card shadow-lg rounded-4">
+            <div class="card-header bg-primary text-white text-center">
+                <h3 class="mb-0">Update Student Data Development Under Progress</h3>
+            </div>
+            <div class="card-body text-center">
+                <button onclick="history.back()" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Return to Add Data Page
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
+
+
+<!-- spring.application.name=demo
+spring.data.jdbc.dialect=postgresql
+
+spring.datasource.url = jdbc:postgresql://localhost:5432/studentdata
+spring.datasource.username=postgres
+spring.datasource.password=postgres
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=none
+
+# existing DB config ...
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=10MB
+
+# local storage (change per environment)
+file.upload.base-path=C:/srv
+ -->
+
+
+
+
+
+<!-- 
+
+ # ========================================
+# Application Identity
+# ========================================
+spring.application.name=student-service
+spring.profiles.active=prod
+
+# ========================================
+# Datasource (PostgreSQL - RDS)
+# ========================================
+spring.datasource.url=${SPRING_DATASOURCE_URL}
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME}
+spring.datasource.password=${SPRING_DATASOURCE_PASSWORD}
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# JPA / Hibernate settings
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=none
+  # validate schema, do NOT auto-create tables in prod
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.format_sql=false
+
+# Hikari Connection Pool (production tuned)
+spring.datasource.hikari.maximum-pool-size=20
+spring.datasource.hikari.minimum-idle=5
+spring.datasource.hikari.idle-timeout=600000
+spring.datasource.hikari.max-lifetime=1800000
+spring.datasource.hikari.connection-timeout=30000
+
+# ========================================
+# File Uploads
+# ========================================
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=10MB
+
+# Use Linux path on EC2; optionally change to S3 bucket path
+file.upload.base-path=/var/myapp/uploads
+
+# ========================================
+# Logging
+# ========================================
+logging.level.root=INFO
+logging.level.org.hibernate.SQL=ERROR
+logging.file.name=/var/log/myapp/app.log
+logging.pattern.console=%d{yyyy-MM-dd HH:mm:ss} - %logger{36} - %msg%n
+
+# ========================================
+# Actuator (Health / Metrics)
+# ========================================
+management.endpoints.web.exposure.include=health,info,metrics,prometheus
+management.endpoint.health.show-details=when_authorized
+management.endpoint.health.roles=ADMIN 
+ # secure actuator in prod
+
+# ========================================
+# Server settings
+# ========================================
+server.port=8080
+server.shutdown=graceful
+
+# Compression (optional)
+server.compression.enabled=true
+server.compression.mime-types=application/json,application/xml,text/html,text/xml,text/plain
+server.compression.min-response-size=1024
+
+# ========================================
+# Optional: Caching / other prod optimizations
+# ========================================
+spring.cache.type=simple
+
+-->

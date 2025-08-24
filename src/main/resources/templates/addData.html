@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+
+    <!-- Bootstrap CSS -->
+    <link th:href="@{/import/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+    <!-- SweetAlert2 CSS -->
+    <link th:href="@{/import/sweetalert/sweetalert2.min.css}" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link th:href="@{/import/bootstrap-icons/bootstrap-icons.css}" rel="stylesheet">
+    <!-- Flatpickr CSS -->
+    <link th:href="@{/import/flatpickr/flatpickr.min.css}" rel="stylesheet">
+    <!-- Select2 CSS -->
+    <link th:href="@{/import/select2/css/select2.min.css}" rel="stylesheet">
+    <!-- DataTables CSS -->
+    <link th:href="@{/import/datatable/css/datatables.min.css}" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <div class="container mt-3 px-2 px-md-4">
+        <div class="card shadow-lg rounded-4">
+            <div class="card-header bg-primary text-white text-center">
+                <h3 class="mb-0">Add Student</h3>
+            </div>
+            <div class="card-body">
+                <form id="studentForm" class="needs-validation" novalidate enctype="multipart/form-data">
+                    <!-- Personal Details -->
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="name" name="name" minlength="3" required>
+                            <div class="invalid-feedback">Please enter a full name.</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="dob" class="form-label">Date of Birth</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="dob" name="dob" placeholder="DD/MM/YYYY" required>
+                                <span class="input-group-text date_icon"><i class="bi bi-calendar-date"></i></span>
+                            </div>
+                            <div class="invalid-feedback">Please select your date of birth.</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="mobile_no" class="form-label">Mobile Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-phone"></i></span>
+                                <input type="text" class="form-control" id="mobile_no" name="mobile_no" maxlength="10" required>
+                            </div>
+                            <div class="invalid-feedback">Enter a valid 10-digit mobile number.</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="email" class="form-label">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="invalid-feedback">Enter a valid email address.</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="n_password" class="form-label">Enter Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" id="n_password" name="n_password" required>
+                            </div>
+                            <div class="invalid-feedback">Password is required.</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="re_password" class="form-label">Confirm Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                                <input type="password" class="form-control" id="re_password" name="re_password" required>
+                            </div>
+                            <div class="invalid-feedback">Passwords must match.</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="profile_image" class="form-label">Profile Picture</label>
+                            <input type="file" class="form-control" id="profile_image" name="profile_image" accept="image/*" required>
+                            <div class="invalid-feedback">Please upload a profile picture.</div>
+                        </div>
+                    </div>
+
+                    <!-- Education Section -->
+                    <div class="mt-5">
+                        <h4 class="text-primary">Add Education</h4>
+                        <div class="table-responsive mt-3">
+                            <table class="table table-bordered align-middle text-center">
+                                <thead class="table-secondary">
+                                    <tr>
+                                        <th>Sr. No.</th>
+                                        <th>Education Type</th>
+                                        <th>Institute Name</th>
+                                        <th>Passing Date</th>
+                                        <th>Percentage / CGPA</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="educationTableBody">
+                                    <tr>
+                                        <td class="srNo">1</td>
+                                        <td>
+                                            <select class="form-select" name="education_type" id="education_type_1"></select>
+                                        </td>
+                                        <td><input type="text" class="form-control" name="institute_name" id="institute_name_1" required></td>
+                                        <td>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control datepicker" name="passing_date" id="passing_date_1" placeholder="DD/MM/YYYY" required>
+                                                <span class="input-group-text date_icon"><i class="bi bi-calendar-date"></i></span>
+                                            </div>
+                                        </td>
+                                        <td><input type="text" class="form-control" name="percentage" id="percentage_1" required></td>
+                                        <td>
+                                            <button type="button" class="btn btn-success btn-sm addRow"><i class="bi bi-plus"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="mt-4 text-center">
+                        <button type="submit" class="btn btn-primary btn-lg px-5">
+                            <i class="bi bi-save"></i> Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Records Table -->
+    <div class="container mt-4 px-2 px-md-4">
+        <h4 class="text-primary">Saved Students</h4>
+        <div class="table-responsive">
+            <table id="studentTable" class="table table-bordered table-striped text-center">
+                <thead class="table-secondary">
+                    <tr>
+                        <th>Sr. No.</th>
+                        <th>Name</th>
+                        <th>DOB</th>
+                        <th>Mobile No.</th>
+                        <th>Email Id</th>
+                        <th>Password</th>
+                        <th>Profile Picture</th>
+                        <th>View Education</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data populated dynamically via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Education Modal -->
+    <div class="modal fade" id="educationModal" tabindex="-1" aria-labelledby="educationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary" id="educationModalLabel">Education Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table id="educationTable" class="table table-bordered table-striped text-center">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th>Sr. No.</th>
+                                    <th>Education Type</th>
+                                    <th>Institute Name</th>
+                                    <th>Passing Date</th>
+                                    <th>Percentage / CGPA</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script th:src="@{/import/jquery/js/jquery.min.js}"></script>
+    <script th:src="@{/import/bootstrap/js/bootstrap.min.js}"></script>
+    <script th:src="@{/import/sweetalert/sweetalert2.min.js}"></script>
+    <script th:src="@{/import/flatpickr/flatpickr.min.js}"></script>
+    <script th:src="@{/import/select2/js/select2.min.js}"></script>
+    <script th:src="@{/import/datatable/js/datatables.min.js}"></script>
+    <script th:src="@{/js/addData.js}"></script>
+    <script th:src="@{/import/encryption/crypto.min.js}"></script>
+    <script th:src="@{/import/encryption/encrypt.min.js}"></script>
+    <script th:src="@{/import/js/encrypt.js}"></script>
+
+</body>
+
+</html>

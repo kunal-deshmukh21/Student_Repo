@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Qualification</title>
+
+    <link th:href="@{/import/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+    <link th:href="@{/import/sweetalert/sweetalert2.min.css}" rel="stylesheet">
+    <link th:href="@{/import/bootstrap-icons/bootstrap-icons.css}" rel="stylesheet">
+    <link th:href="@{/import/flatpickr/flatpickr.min.css}" rel="stylesheet">
+    
+    <script th:src="@{/js/addQualification.js}"></script>
+    <script th:src="@{/import/bootstrap/js/bootstrap.min.js}"></script>
+    <script th:src="@{/import/sweetalert/sweetalert2.min.js}"></script>
+    <script th:src="@{/import/flatpickr/flatpickr.min.js}"></script>
+
+</head>
+
+<body class="bg-light">
+
+
+    <div class="container mt-4">
+        <div class="card shadow-lg rounded-4">
+            <div class="card-header bg-primary text-white text-center">
+                <h3 class="mb-0">Add Qualification</h3>
+            </div>
+
+            <div class="card-body">
+
+                <form id="qualificationForm" class="needs-validation" novalidate enctype="multipart/form-data">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-4">
+                            <label for="name" class="form-label">Enter Qualification</label>
+                            <input type="text" class="form-control" id="qualification" name="qualification" required>
+                            <div class="invalid-feedback">Please Enter Qualification.</div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="mt-4 text-center">
+                        <button type="submit" class="btn btn-primary btn-lg px-5">
+                            <i class="bi bi-save"></i> Submit
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+
+
+        </div>
+    </div>
+
+</body>
+
+</html>
